@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DD 💖</title>
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(-45deg, #ff4d6d, #ff9a9e, #fad0c4, #ff758f);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.screen {
+  text-align: center;
+  color: white;
+  max-width: 520px;
+  padding: 20px;
+}
+
+h1 { font-size: 3rem; margin-bottom: 10px; }
+
+.type {
+  font-size: 1.4rem;
+  min-height: 70px;
+}
+
+.question {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.show { opacity: 1; }
+
+.buttons {
+  position: relative;
+  height: 160px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 16px 36px;
+  font-size: 1.2rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+  animation: pulse 1.2s infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#no {
+  position: absolute;
+  background: #222;
+  color: white;
+  right: 20px;
+  bottom: 0;
+  transition: 0.2s;
+  z-index: 1;
+}
+
+.hidden { display: none; }
+
+#final h1 { font-size: 3.5rem; }
+
+.confetti {
+  position: fixed;
+  font-size: 1.5rem;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="start">
+  <h1>Hey DD 💖</h1>
+  <div class="type" id="type"></div>
+
+  <div class="question" id="question">
+    Will you be my Valentine? 💕
+  </div>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😐</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="final">
+  <h1>💖 Super glad I get to do this life thing with you 💖</h1>
+  <p style="font-size:1.4rem;">
+    Love you always🥰<br/>
+    Happy Valentine’s Day, beautiful 💕
+  </p>
+</div>
+
+<audio id="pop" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+
+<script>
+/* TYPEWRITER SEQUENCE */
+const lines = [
+  "I’ve been meaning to ask you something…",
+  "Something really important."
+];
+
+const typeEl = document.getElementById("type");
+const questionEl = document.getElementById("question");
+
+let line = 0, char = 0;
+
+function typeLine() {
+  if (char < lines[line].length) {
+    typeEl.innerHTML += lines[line].charAt(char);
+    char++;
+    setTimeout(typeLine, 45);
+  } else {
+    if (line === lines.length - 1) {
+      setTimeout(() => questionEl.classList.add("show"), 600);
+    } else {
+      typeEl.innerHTML += "<br/>";
+      line++;
+      char = 0;
+      setTimeout(typeLine, 400);
+    }
+  }
+}
+
+typeLine();
+
+/* BUTTON LOGIC */
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const start = document.getElementById("start");
+const final = document.getElementById("final");
+
+no.addEventListener("mouseenter", () => {
+  const x = Math.random() * 180;
+  const y = Math.random() * 80;
+  no.style.right = x + "px";
+  no.style.bottom = y + "px";
+  no.innerText = "wait 😭";
+});
+
+no.addEventListener("click", accept);
+yes.addEventListener("click", accept);
+
+function accept() {
+  document.getElementById("pop").play();
+  start.classList.add("hidden");
+  final.classList.remove("hidden");
+  confetti();
+}
+
+/* CONFETTI */
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.innerText = ["💖","💗","💕","💘","💕"][Math.floor(Math.random()*4)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = Math.random() * 2 + 3 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
